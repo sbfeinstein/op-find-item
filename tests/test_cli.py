@@ -94,7 +94,8 @@ def test_version_option_prints_package_version_without_required_arguments(runner
     [
         (
             "Account not found",
-            "Authentication failed, the specified 1Password account name is not valid. Be aware account names are case sensitive",
+            "Authentication failed, the specified 1Password account name is not valid. Be aware account names are "
+            "case-sensitive",
         ),
         ("Denied authorization for SDK client", "Authentication failed, authorization was denied"),
     ],

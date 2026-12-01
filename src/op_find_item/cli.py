@@ -146,7 +146,10 @@ def main(
     except Exception as exc:
         error_message = str(exc).lower()
         if "account not found" in error_message:
-            message = "Authentication failed, the specified 1Password account name is not valid. Be aware account names are case sensitive"
+            message = (
+                "Authentication failed, the specified 1Password account name is not valid. Be aware account "
+                "names are case-sensitive"
+            )
         elif "denied authorization for sdk client" in error_message:
             message = "Authentication failed, authorization was denied"
         else:

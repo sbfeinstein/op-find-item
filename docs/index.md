@@ -1,4 +1,5 @@
 ## op-find-item
+![op-find-item-1.gif](images/op-find-item-1.gif)
 
 `op-find-item` is a command-line tool (CLI) for granular, secure [1Password]([1Password](https://1password.com/))
 searches.

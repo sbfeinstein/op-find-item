@@ -93,15 +93,19 @@ def test_version_option_prints_package_version_without_required_arguments(runner
     ("sdk_error", "expected_message"),
     [
         (
-                "Account not found",
-                "Authentication failed, the specified 1Password account name is not valid. Be aware account names are "
-                "case-sensitive",
+            "Account not found",
+            "Authentication failed, the specified 1Password account name is not valid. Be aware account names are "
+            "case-sensitive",
         ),
         ("Denied authorization for SDK client", "Authentication failed, authorization was denied."),
-        ("desktop app connection channel is closed. Make sure Settings > Developer > Integrate with other apps is "
-         "enabled, or contact 1Password support",
-         "Error finding 1Password.  Please check that the 1Password desktop app is installed and Settings > Developer "
-         "> \"Integrate with 1Password SDKs\" is enabled.")
+        (
+            "desktop app connection channel is closed. Make sure Settings > Developer > Integrate with other apps "
+            "is "
+            "enabled, or contact 1Password support",
+            "Error finding 1Password.  Please check that the 1Password desktop app is installed and Settings > "
+            "Developer "
+            '> "Integrate with 1Password SDKs" is enabled.',
+        ),
     ],
 )
 def test_main_handles_authentication_failures(runner, monkeypatch, sdk_error, expected_message):

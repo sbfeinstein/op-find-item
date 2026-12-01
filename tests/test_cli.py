@@ -1,5 +1,6 @@
 """Tests for the command-line interface."""
 
+from importlib.metadata import version
 from typing import cast
 from unittest.mock import AsyncMock, MagicMock
 
@@ -79,6 +80,13 @@ def test_main_requires_account_name(runner):
 
     assert result.exit_code == 2
     assert "Missing option '--account-name'" in result.output
+
+
+def test_version_option_prints_package_version_without_required_arguments(runner):
+    result = runner.invoke(cli_module.app, ["--version"], env={})
+
+    assert result.exit_code == 0, result.output
+    assert result.output.strip() == version("op-find-item")
 
 
 @pytest.mark.asyncio

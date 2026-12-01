@@ -2,6 +2,7 @@
 
 import asyncio
 from collections.abc import Callable
+from importlib.metadata import version
 from io import UnsupportedOperation
 from typing import Annotated
 
@@ -19,6 +20,13 @@ from op_find_item.utils import init_op_client
 
 app = typer.Typer()
 console = Console()
+
+
+def version_callback(value: bool) -> bool:
+    if value:
+        console.print(version("op-find-item"))
+        raise typer.Exit()
+    return value
 
 
 @app.command()
@@ -73,6 +81,15 @@ def main(
                  """,
         ),
     ] = OutputFormat.CONSOLE,
+    _version_option: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=version_callback,
+            is_eager=True,
+            help="Show the version and exit.",
+        ),
+    ] = False,
 ) -> None:
     """
     An (unofficial) tool to find 1Password items containing a given search term.

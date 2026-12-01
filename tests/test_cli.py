@@ -89,6 +89,30 @@ def test_version_option_prints_package_version_without_required_arguments(runner
     assert result.output.strip() == version("op-find-item")
 
 
+@pytest.mark.parametrize(
+    ("sdk_error", "expected_message"),
+    [
+        (
+            "Account not found",
+            "Authentication failed, the specified 1Password account name is not valid. Be aware account names are case sensitive",
+        ),
+        ("Denied authorization for SDK client", "Authentication failed, authorization was denied"),
+    ],
+)
+def test_main_handles_authentication_failures(runner, monkeypatch, sdk_error, expected_message):
+    error = f"An error occurred when processing SDK request: Error {{ msg: {sdk_error}, inner: None }}"
+    mock_cli = AsyncMock(side_effect=Exception(error))
+    monkeypatch.setattr(cli_module, "cli", mock_cli)
+
+    result = runner.invoke(
+        cli_module.app,
+        ["--account-name", "notreal", "needle"],
+    )
+
+    assert result.exit_code == 1
+    assert result.stderr.strip() == expected_message
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("output_format", "expected_type"),

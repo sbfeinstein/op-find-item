@@ -122,7 +122,8 @@ def main(
         # This WILL match an item with a field value of "FoO"
         op-find-item --ignore-case foo
 
-        # Search just the vault name "Family" and fields named "password" or "secret" for "FOO" with a case-sensitive search
+        # Search just the vault name "Family" and fields named "password" or "secret" for "FOO" with a case-sensitive
+        # search
         op-find-item --vault "Family" --field "password" --field "secret" FOO
 
         # Search for "foo" but format the output in JSON rather than the normal human-readable output
@@ -130,17 +131,28 @@ def main(
         # The link is valid for anybody who has it but can only be viewed once and expires after an hour if not used.
         op-find-item --output-format json --include-link foo
     """  # noqa: E501
-    asyncio.run(
-        cli(
-            account_name=account_name,
-            term=term,
-            ignore_case=ignore_case,
-            include_link=include_link,
-            field=field,
-            vault=vault,
-            output_format=output_format,
+    try:
+        asyncio.run(
+            cli(
+                account_name=account_name,
+                term=term,
+                ignore_case=ignore_case,
+                include_link=include_link,
+                field=field,
+                vault=vault,
+                output_format=output_format,
+            ),
         )
-    )
+    except Exception as exc:
+        error_message = str(exc).lower()
+        if "account not found" in error_message:
+            message = "Authentication failed, the specified 1Password account name is not valid. Be aware account names are case sensitive"
+        elif "denied authorization for sdk client" in error_message:
+            message = "Authentication failed, authorization was denied"
+        else:
+            raise
+        Console(stderr=True).print(message)
+        raise typer.Exit(code=1) from None
 
 
 async def cli(

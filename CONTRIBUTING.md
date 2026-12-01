@@ -28,7 +28,7 @@ wants to implement it.
 
 ### Write Documentation
 
-1Password Find Item could always use more documentation, whether as part of the official docs, in docstrings, or even on
+op-find-item could always use more documentation, whether as part of the official docs, in docstrings, or even on
 the web in blog posts, articles, and such.
 
 To preview the docs locally:
@@ -39,6 +39,12 @@ just docs-serve
 
 This starts a local server at http://localhost:8000 with live reload. Edit files in `docs/` or add docstrings to your
 code (the API reference page is auto-generated).
+
+You can also build the docs:
+
+```sh
+just docs-publish
+```
 
 ### Submit Feedback
 
@@ -75,6 +81,12 @@ Ready to contribute? Here's how to set up `op-find-item` for local development.
    ```
 
    Now you can make your changes locally.
+
+   You can install in editable mode with live updates based on source changes:
+
+   ```sh
+   uv tool install --editable .
+   ```
 
 5. When you're done making changes, check that your changes pass linting and the tests:
 
@@ -146,8 +158,58 @@ uv run pytest tests/
    the GitHub Release triggers `.github/workflows/publish.yml`. That workflow
    reruns required CI checks against the release tag, builds the distributions
    once, and publishes those exact artifacts to PyPI only if all checks pass.
+   The end-user documentation site is also built with [Zensical](https://zensical.org/) and
+   published as part of this Release workflow.
 
 ## Code of Conduct
 
 Please note that this project is released with a [Contributor Code of Conduct](CODE_OF_CONDUCT.md). By participating in
 this project you agree to abide by its terms.
+
+## DevOps setup and configuration dependencies
+
+This project has several external dependencies related to how it is built, published and distributed.
+This all refers to how the project is distributed; all execution of the tool itself is local with no communication
+to any servers of any sort, for any reason.
+
+Contributors to this project do not need to take any action related to this section but the details are recorded here
+for openness and in the event that the steps ever need to be repeated or adapted to other infrastructure.
+
+The build, etc., dependencies are:
+
+* GitHub for:
+    * The source code repository
+    * CI/CD via GitHub Actions
+    * Hosting the static documentation site (GitHub Pages)
+* PyPI for distribution
+
+Regarding PyPI, this workflow requests a short-lived OIDC identity only in its PyPI publish job.
+This approach removes the need for a PyPI API token or GitHub Actions secrets in support of publishing to PyPI.
+
+See PyPI's
+[Trusted Publishers guide](https://docs.pypi.org/trusted-publishers/) and the
+[PyPA GitHub Actions publishing guide](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/).
+
+Supporting the above required these configuration changes, which were performed manually:
+
+* Configure the repo to publish to Pages,
+  see [Creating a GitHub Pages Site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+    * Manually build and publish a `gh-pages` branch by running `just docs-publish`
+    * Make sure the [Pages](https://github.com/sbfeinstein/tunic-language-tool/settings/pages) settings are:
+        * Source "Deploy from a branch"
+        * Branch "gh-pages" "/(root)"
+        * "Enforce HTTPS" is checked
+    * After an initial manual publishing of the docs, in the `github-pages` Environment that gets created, add "v*" tags as an allowed entry under "Deployment branches and tags".  This allows the release workflow to publish updated documentation.
+* Configure PyPI to support being published to from GitHub Actions
+    * In PyPI account or project publishing settings, add a Trusted Publisher for
+      owner `sbfeinstein`, repository `op-find-item`, workflow filename
+      `publish.yml`, and GitHub Environment `pypi`. For a project not yet created
+      on PyPI, add a pending publisher in the account's publishing settings.
+    * In GitHub repository settings, create the `pypi` environment, restrict
+      deployments to `v*` release tags, and require a reviewer to approve
+      deployments.
+
+## Software scaffold
+
+The code for this project was scaffolded using [Cookiecutter](https://github.com/cookiecutter/cookiecutter) and
+the [audreyfeldroy/cookiecutter-pypackage](https://github.com/audreyfeldroy/cookiecutter-pypackage) project template.

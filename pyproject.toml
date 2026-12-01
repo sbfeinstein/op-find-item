@@ -5,24 +5,38 @@ build-backend = "hatchling.build"
 [project]
 name = "op-find-item"
 version = "0.2.2"
-description = "1Password Find Item is a CLI for searching all vaults, items and fields for a given string"
+description = "CLI for searching 1Password"
 readme = "README.md"
 authors = [
-  {name = "Scott Feinstein", email = "Scott_Feinstein@yahoo.com"}
+    { name = "Scott Feinstein", email = "Scott_Feinstein@yahoo.com" }
 ]
 maintainers = [
-  {name = "Scott Feinstein", email = "Scott_Feinstein@yahoo.com"}
+    { name = "Scott Feinstein", email = "Scott_Feinstein@yahoo.com" }
 ]
 classifiers = [
     "Typing :: Typed",
-    # TODO: Add additional classifiers as needed
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: English",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: BSD",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
-license = {text = "MIT"}
+license = { text = "MIT" }
 dependencies = [
-  "typer>=0.25.0",
-  "rich>=14.3.4",
-  "onepassword-sdk>=0.4.2",
-  "onepassword>=0.4.1",
+    "typer==0.29.3",
+    "rich>=14.3.4",
+    "onepassword-sdk>=0.4.2",
+    "onepassword>=0.4.1",
+    "pydantic==2.14.4",
 ]
 requires-python = ">=3.11"
 
@@ -49,10 +63,11 @@ docs = [
 ]
 
 [project.urls]
-bugs = "https://github.com/sbfeinstein/op-find-item/issues"
-changelog = "https://github.com/sbfeinstein/op-find-item/releases"
-documentation = "https://sbfeinstein.github.io/op-find-item/"
-homepage = "https://github.com/sbfeinstein/op-find-item"
+Homepage = "https://sbfeinstein.github.io/op-find-item/"
+Source = "https://sbfeinstein.github.io/op-find-item/"
+Documentation = "https://sbfeinstein.github.io/op-find-item/"
+Bugs = "https://github.com/sbfeinstein/op-find-item/issues"
+Changelog = "https://github.com/sbfeinstein/op-find-item/releases"
 
 [project.scripts]
 op-find-item = "op_find_item.cli:app"
@@ -67,12 +82,12 @@ line-length = 120
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # Pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
+    "E", # pycodestyle errors
+    "W", # pycodestyle warnings
+    "F", # Pyflakes
+    "I", # isort
+    "B", # flake8-bugbear
+    "UP", # pyupgrade
 ]
 
 [tool.coverage.run]

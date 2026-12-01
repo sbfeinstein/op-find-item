@@ -48,8 +48,9 @@ This tool is **secure**, at least to the same degree as 1Password itself, due to
 ## Installation
 ### Prerequisites
 1. The 1Password desktop application
-2. A valid 1Password account
-3. Either [uv](https://docs.astral.sh/uv/) or Python 3.11, 3.12, 3.13 or 3.14
+2. 1Password Settings > Developer > "Integrate with 1Password SDKs" enabled
+3. A valid 1Password account
+4. Either [uv](https://docs.astral.sh/uv/) or Python 3.11, 3.12, 3.13 or 3.14
 
 ### Installation with `uv` (Recommended)
 It is recommended, but not required, to first install [uv](https://docs.astral.sh/uv/)

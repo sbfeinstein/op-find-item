@@ -151,9 +151,14 @@ def main(
                 "names are case-sensitive"
             )
         elif "denied authorization for sdk client" in error_message:
-            message = "Authentication failed, authorization was denied"
+            message = "Authentication failed, authorization was denied."
+        elif "desktop app" in error_message:
+            message = (
+                "Error finding 1Password.  Please check that the 1Password desktop app is installed and "
+                'Settings > Developer > "Integrate with 1Password SDKs" is enabled.'
+            )
         else:
-            raise
+            message = f"Unexpected error: {error_message}"
         Console(stderr=True).print(message)
         raise typer.Exit(code=1) from None
 

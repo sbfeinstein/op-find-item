@@ -9,6 +9,13 @@ alias c := clean
 alias d := docs-serve
 alias t := test
 alias tc := type-check
+# Install in editable mode with live updates based on source changes
+dev-install:
+    uv tool install --editable .
+
+# Uninstall
+uninstall:
+    uv tool uninstall op-find-item
 
 # Type check the project with ty
 type-check:
